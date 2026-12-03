@@ -2,13 +2,13 @@
   <PropertyGroup>
     <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.11-preview</MetalamaVersion>
     <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.7-preview</MetalamaCompilerVersion>
-    <MetalamaCommunityVersion Condition="'$(MetalamaCommunityVersion)' == ''">2027.0.10-preview</MetalamaCommunityVersion>
+    <MetalamaCommunityVersion Condition="'$(MetalamaCommunityVersion)' == ''">2027.0.11-preview</MetalamaCommunityVersion>
     <MetalamaSamplesVersion Condition="'$(MetalamaSamplesVersion)' == ''">2027.0.11-preview</MetalamaSamplesVersion>
     <MetalamaVsxVersion Condition="'$(MetalamaVsxVersion)' == ''">2027.0.1</MetalamaVsxVersion>
     <MetalamaConsolidatedReleaseVersion>2027.0.11-preview</MetalamaConsolidatedReleaseVersion>
     <MetalamaConsolidatedReleaseMainVersion>2027.0.11</MetalamaConsolidatedReleaseMainVersion>
     <MetalamaPremiumVersion Condition="'$(MetalamaPremiumVersion)' == ''">2027.0.11-preview</MetalamaPremiumVersion>
-    <MetalamaDocumentationVersion Condition="'$(MetalamaDocumentationVersion)' == ''">2027.0.10-preview</MetalamaDocumentationVersion>
-    <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.11-preview</BackstageVersion>
+    <MetalamaDocumentationVersion Condition="'$(MetalamaDocumentationVersion)' == ''">2027.0.11-preview</MetalamaDocumentationVersion>
+    <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.12-preview</BackstageVersion>
   </PropertyGroup>
 </Project>
