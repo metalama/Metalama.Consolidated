@@ -17,6 +17,7 @@ $products = @(
     "$repo/source-dependencies/Metalama.Compiler",
     "$repo/source-dependencies/Metalama",
     "$repo/source-dependencies/Metalama.Community",
+    "$repo/source-dependencies/Metalama.Mcp",
     "$repo/source-dependencies/Metalama.Premium",
     "$repo/source-dependencies/Metalama.Samples",
     "$repo/source-dependencies/Metalama.Documentation",

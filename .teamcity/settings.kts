@@ -184,6 +184,17 @@ object DebugBuild : BuildType({
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaDocumentation_DebugBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_DebugBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
@@ -370,6 +381,17 @@ object ReleaseBuild : BuildType({
             artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Documentation"
         }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaDocumentation_ReleaseBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_ReleaseBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_ReleaseBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_ReleaseBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_ReleaseBuild")) {
@@ -560,6 +582,17 @@ object PublicBuild : BuildType({
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaDocumentation_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
@@ -728,6 +761,17 @@ object PublicDeployment : BuildType({
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaDocumentation_PublicDeployment")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicBuild")) { 
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
+        }
+        snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_PublicDeployment")) {
+                 onDependencyFailure = FailureAction.FAIL_TO_START
+        }
         snapshot(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_PublicBuild")) {
                  onDependencyFailure = FailureAction.FAIL_TO_START
         }
@@ -894,6 +938,8 @@ object Bump : BuildType({
           """+:. => source-dependencies/Metalama""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaCommunity"),
           """+:. => source-dependencies/Metalama.Community""")
+        root(AbsoluteId("Metalama_Metalama20270_MetalamaMcp"),
+          """+:. => source-dependencies/Metalama.Mcp""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaPremium"),
           """+:. => source-dependencies/Metalama.Premium""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaSamples"),
@@ -964,7 +1010,7 @@ object Bump : BuildType({
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN"
             connectionId = "%GITHUB_CONNECTION_METALAMA%"
-            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
+            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Mcp\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
         }
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN_POSTSHARP_OPS"
@@ -997,6 +1043,8 @@ object PrePublish : BuildType({
           """+:. => source-dependencies/Metalama""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaCommunity"),
           """+:. => source-dependencies/Metalama.Community""")
+        root(AbsoluteId("Metalama_Metalama20270_MetalamaMcp"),
+          """+:. => source-dependencies/Metalama.Mcp""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaPremium"),
           """+:. => source-dependencies/Metalama.Premium""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaSamples"),
@@ -1067,7 +1115,7 @@ object PrePublish : BuildType({
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN"
             connectionId = "%GITHUB_CONNECTION_METALAMA%"
-            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
+            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Mcp\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
         }
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN_POSTSHARP_OPS"
@@ -1100,6 +1148,8 @@ object PostPublish : BuildType({
           """+:. => source-dependencies/Metalama""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaCommunity"),
           """+:. => source-dependencies/Metalama.Community""")
+        root(AbsoluteId("Metalama_Metalama20270_MetalamaMcp"),
+          """+:. => source-dependencies/Metalama.Mcp""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaPremium"),
           """+:. => source-dependencies/Metalama.Premium""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaSamples"),
@@ -1170,7 +1220,7 @@ object PostPublish : BuildType({
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN"
             connectionId = "%GITHUB_CONNECTION_METALAMA%"
-            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
+            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Mcp\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
         }
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN_POSTSHARP_OPS"
@@ -1208,6 +1258,8 @@ object Claude : BuildType({
           """+:. => source-dependencies/Metalama""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaCommunity"),
           """+:. => source-dependencies/Metalama.Community""")
+        root(AbsoluteId("Metalama_Metalama20270_MetalamaMcp"),
+          """+:. => source-dependencies/Metalama.Mcp""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaPremium"),
           """+:. => source-dependencies/Metalama.Premium""")
         root(AbsoluteId("Metalama_Metalama20270_MetalamaSamples"),
@@ -1244,7 +1296,7 @@ object Claude : BuildType({
             id = "CreateVersionsFile"
             edition = PowerShellStep.Edition.Core
             scriptMode = script {
-                content = "New-Item -Path \"eng/Versions.g.props\" -ItemType File -Force -Value \"<Project><Import Project=`\"../artifacts/publish/private/Metalama.Consolidated.version.props`\" /><Import Project=`\"../dependencies/Backstage/Backstage.version.props`\" /><Import Project=`\"../dependencies/Metalama.Compiler/Metalama.Compiler.version.props`\" /><Import Project=`\"../dependencies/Metalama/Metalama.version.props`\" /><Import Project=`\"../dependencies/Metalama.Community/Metalama.Community.version.props`\" /><Import Project=`\"../dependencies/Metalama.Premium/Metalama.Premium.version.props`\" /><Import Project=`\"../dependencies/Metalama.Samples/Metalama.Samples.version.props`\" /><Import Project=`\"../dependencies/Metalama.Documentation/Metalama.Documentation.version.props`\" /></Project>\" | Out-Null;"
+                content = "New-Item -Path \"eng/Versions.g.props\" -ItemType File -Force -Value \"<Project><Import Project=`\"../artifacts/publish/private/Metalama.Consolidated.version.props`\" /><Import Project=`\"../dependencies/Backstage/Backstage.version.props`\" /><Import Project=`\"../dependencies/Metalama.Compiler/Metalama.Compiler.version.props`\" /><Import Project=`\"../dependencies/Metalama/Metalama.version.props`\" /><Import Project=`\"../dependencies/Metalama.Community/Metalama.Community.version.props`\" /><Import Project=`\"../dependencies/Metalama.Mcp/Metalama.Mcp.version.props`\" /><Import Project=`\"../dependencies/Metalama.Premium/Metalama.Premium.version.props`\" /><Import Project=`\"../dependencies/Metalama.Samples/Metalama.Samples.version.props`\" /><Import Project=`\"../dependencies/Metalama.Documentation/Metalama.Documentation.version.props`\" /></Project>\" | Out-Null;"
             }
             noProfile = false
         }
@@ -1296,7 +1348,7 @@ object Claude : BuildType({
         gitHubAppBuildScopedToken {
             parameterName = "env.CLAUDE_GITHUB_TOKEN"
             connectionId = "%GITHUB_CONNECTION_METALAMA_AGENT%"
-            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
+            targetRepositories = "Metalama.Consolidated\nMetalama.Compiler\nMetalama\nMetalama.Community\nMetalama.Mcp\nMetalama.Premium\nMetalama.Samples\nMetalama.Documentation\nMetalama.Tests.NopCommerce"
         }
         gitHubAppBuildScopedToken {
             parameterName = "env.GITHUB_TOKEN_POSTSHARP_OPS"
@@ -1335,6 +1387,12 @@ object Claude : BuildType({
                               buildRule = lastSuccessful()
             cleanDestination = true
             artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Community"
+        }
+
+        artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaMcp_DebugBuild")) { 
+                              buildRule = lastSuccessful()
+            cleanDestination = true
+            artifactRules = "+:artifacts/publish/private/**/*=>dependencies/Metalama.Mcp"
         }
 
         artifacts(AbsoluteId("Metalama_Metalama20270_MetalamaPremium_DebugBuild")) { 
