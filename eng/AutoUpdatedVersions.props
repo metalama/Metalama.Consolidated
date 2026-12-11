@@ -10,5 +10,6 @@
     <MetalamaPremiumVersion Condition="'$(MetalamaPremiumVersion)' == ''">2027.0.12-rc</MetalamaPremiumVersion>
     <MetalamaDocumentationVersion Condition="'$(MetalamaDocumentationVersion)' == ''">2027.0.12-rc</MetalamaDocumentationVersion>
     <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.13-rc</BackstageVersion>
+    <MetalamaMcpVersion Condition="'$(MetalamaMcpVersion)' == ''"></MetalamaMcpVersion>
   </PropertyGroup>
 </Project>
